@@ -8,6 +8,30 @@
 
 ---
 
+## 效果预览
+
+**桌面小组件实拍**（透明猫咪贴图 + 天安门插画皮肤）：
+
+![桌面小组件实拍](screenshots/01-widget-home.jpg)
+
+**App 内页面**：
+
+| 天气首页 | 潮汐曲线 |
+| :---: | :---: |
+| ![天气首页](screenshots/02-weather.jpg) | ![潮汐曲线](screenshots/03-tide.jpg) |
+
+| 卡片插图（贴图微调） | 外观中心 |
+| :---: | :---: |
+| ![卡片插图](screenshots/04-sticker.jpg) | ![外观中心](screenshots/05-appearance.jpg) |
+
+**外观自定义**：17 套整体底色 + 24 套天气图标，各自独立、互不干扰。
+
+| 整体底色（17 套） | 天气图标（24 套） |
+| :---: | :---: |
+| ![整体底色](screenshots/06-colors.jpg) | ![天气图标](screenshots/07-icons.jpg) |
+
+---
+
 ## 功能
 
 - **本地抠图**：MNN 引擎 + u2netp 模型，完全离线，图片不联网上传
@@ -53,6 +77,7 @@ android/app/src/main/
   cpp/                      MNN JNI 桥接
   assets/u2netp.mnn        本地抠图模型
 assets/                   贴图素材、城市数据、字体（需自行放入）
+screenshots/              效果预览截图
 ```
 
 ## 许可证
