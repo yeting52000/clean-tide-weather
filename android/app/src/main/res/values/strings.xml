@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">净潮天气</string>
+    <string name="widget_desc">主屏幕天气卡片 · 可调整大小 · 点一下立刻刷新</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动页背景（老板 2026-11-21 改）：原来是纯白，像预留广告位。
+     改成 App 品牌薄荷绿→青绿渐变，和图标、App 主色一致，开场不再是白屏。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="315"
+                android:startColor="#EAF7EE"
+                android:centerColor="#CDEDE0"
+                android:endColor="#A9DFCB" />
+        </shape>
+    </item>
+</layer-list>

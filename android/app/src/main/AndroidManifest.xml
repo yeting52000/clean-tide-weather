@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 唯一必需权限：联网取天气/潮汐数据 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 可选：只有用户主动点「使用当前位置」才会用到；不给也能正常用 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 桌面卡片：开机后重新排后台刷新闹钟 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:label="净潮天气"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:largeHeap="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 桌面卡片（2026-11-12）：透明、可调整大小、点一下立刻刷新 -->
+        <receiver
+            android:name=".WeatherWidgetProvider"
+            android:label="@string/widget_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.sunny.clean_tide.WIDGET_REFRESH" />
+                <!-- 用户点卡片：单独 action，用于给「提亮 + 刷新中」点按反馈 -->
+                <action android:name="com.sunny.clean_tide.WIDGET_TAP" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <!-- 息屏再亮 / 解锁：重新点火桌面卡片动图，避免进程被冻结后动图停摆 -->
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.intent.action.SCREEN_ON" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weather_widget_info" />
+        </receiver>
+
+        <!-- AI 精修独立进程：u2netp 4.7MB 模型只在这里加载，主进程绝不碰（碰了就闪退）。
+             App 启动即发 warmup 预加载；崩了也不影响主界面，主进程会降级智能抠图兜底。 -->
+        <service
+            android:name=".AiCutService"
+            android:exported="false"
+            android:process=":ai_cut" />
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+</manifest>
